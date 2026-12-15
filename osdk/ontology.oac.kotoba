@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-open-water
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.openwaterdistribution.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-open-water")
+  (:iri-base "https://itonami.cloud/ns/open-water-distribution#")
+
+  (class :open-water-distribution/KisuiChui
+    (:extends [:kotoba/Resource])
+    (:implements [:open-water-distribution/DomainGovernedArtifact])
+    (:primary-key :open-water-distribution/entityId)
+    (:required [:open-water-distribution/entityId :open-water-distribution/name :open-water-distribution/capacityCubicMeters :open-water-distribution/elevationMeters :open-water-distribution/commissionDate :open-water-distribution/isActive])
+    (:invariant "A reservoir must have isActive=true before any pipe segment can reference it as sourceReservoir.")
+    (:meaning "governs the operational state of a reservoir from construction through commissioning to decommissioning"))
+
+  (class :open-water-distribution/Haishuikan
+    (:extends [:kotoba/Resource])
+    (:implements [:open-water-distribution/DomainGovernedArtifact])
+    (:primary-key :open-water-distribution/entityId)
+    (:required [:open-water-distribution/entityId :open-water-distribution/pipeDiameterMm :open-water-distribution/materialType :open-water-distribution/installDate :open-water-distribution/lastInspectionDate :open-water-distribution/isBuried])
+    (:invariant "severityLevel must be one of: low, medium, high, critical; critical leaks require immediate pipe isolation.")
+    (:meaning "classifies leak severity using the DMN decision table (dmn/leak-severity.dmn) to determine response priority"))
+
+  (class :open-water-distribution/KyuusuiTen
+    (:extends [:kotoba/Resource])
+    (:implements [:open-water-distribution/DomainGovernedArtifact])
+    (:primary-key :open-water-distribution/entityId)
+    (:required [:open-water-distribution/entityId :open-water-distribution/addressLabel :open-water-distribution/serviceType :open-water-distribution/meterReading :open-water-distribution/lastMeterReadDate :open-water-distribution/isActive])
+    (:invariant "isAlertTriggered must be true when pH < 6.5 or pH > 8.5, or residualChlorineMgL < 0.1.")
+    (:meaning "evaluates water quality parameters against regulatory thresholds to trigger alerts"))
+
+  (class :open-water-distribution/RoumokuHoukoku
+    (:extends [:kotoba/Resource])
+    (:implements [:open-water-distribution/DomainGovernedArtifact])
+    (:primary-key :open-water-distribution/entityId)
+    (:required [:open-water-distribution/entityId :open-water-distribution/reportedDate :open-water-distribution/severityLevel :open-water-distribution/estimatedLossCubicMeters :open-water-distribution/isResolved :open-water-distribution/resolvedDate])
+    (:invariant "cumulativeVolumeCubicMeters of any new KenshinRecord must be >= the previous reading for the same meteredPoint.")
+    (:meaning "ensures meter readings are monotonically non-decreasing for a given service point"))
+
+  (class :open-water-distribution/SuishitsuSample
+    (:extends [:kotoba/Resource])
+    (:implements [:open-water-distribution/DomainGovernedArtifact])
+    (:primary-key :open-water-distribution/entityId)
+    (:required [:open-water-distribution/entityId :open-water-distribution/collectionDate :open-water-distribution/phValue :open-water-distribution/turbidityNtu :open-water-distribution/residualChlorineMgL :open-water-distribution/isAlertTriggered])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A water quality test sample collected from the distribution network."))
+
+  (class :open-water-distribution/KenshinRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:open-water-distribution/DomainGovernedArtifact])
+    (:primary-key :open-water-distribution/entityId)
+    (:required [:open-water-distribution/entityId :open-water-distribution/readingDate :open-water-distribution/cumulativeVolumeCubicMeters :open-water-distribution/readerId :open-water-distribution/isEstimated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded meter reading event for a service point."))
+
+  (relation :open-water-distribution/feedsFromReservoir
+    (:from :open-water-distribution/KisuiChui)
+    (:to :open-water-distribution/Haishuikan)
+    (:foreign-key :open-water-distribution/entityId))
+
+  (relation :open-water-distribution/deliversToServicePoint
+    (:from :open-water-distribution/Haishuikan)
+    (:to :open-water-distribution/KyuusuiTen)
+    (:foreign-key :open-water-distribution/entityId))
+
+  (relation :open-water-distribution/occursOnPipe
+    (:from :open-water-distribution/RoumokuHoukoku)
+    (:to :open-water-distribution/Haishuikan)
+    (:foreign-key :open-water-distribution/entityId))
+
+  (relation :open-water-distribution/collectedFromPoint
+    (:from :open-water-distribution/SuishitsuSample)
+    (:to :open-water-distribution/KyuusuiTen)
+    (:foreign-key :open-water-distribution/entityId))
+
+  (relation :open-water-distribution/recordsForPoint
+    (:from :open-water-distribution/KenshinRecord)
+    (:to :open-water-distribution/KyuusuiTen)
+    (:foreign-key :open-water-distribution/entityId))
+
+  (action :open-water-distribution/report-leak
+    (:target :open-water-distribution/RoumokuHoukoku)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new leak report against a distribution pipe segment, assigning initial severity."))
+
+  (action :open-water-distribution/resolve-leak
+    (:target :open-water-distribution/RoumokuHoukoku)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an existing leak report as resolved and record the resolution date."))
+
+  (action :open-water-distribution/record-meter-reading
+    (:target :open-water-distribution/KenshinRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new meter reading for a service point, updating cumulative volume."))
+
+  (action :open-water-distribution/collect-water-sample
+    (:target :open-water-distribution/SuishitsuSample)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new water quality sample collected from a service point or pipe."))
+
+  (action :open-water-distribution/commission-reservoir
+    (:target :open-water-distribution/KisuiChui)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate a newly built reservoir and set its commission date."))
+
+)
