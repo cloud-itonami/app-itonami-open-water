@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordMeterReading {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,10 +59,16 @@ export namespace recordMeterReading {
       nullable: true;
       type: 'boolean';
     };
-    readerId: {
-      displayName: 'ReaderId';
+    meterSerialNumber: {
+      displayName: 'MeterSerialNumber';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     readingDate: {
@@ -64,6 +76,12 @@ export namespace recordMeterReading {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace recordMeterReading {
   };
 
   /**
-   * Log a new meter reading for a service point, updating cumulative volume.
+   * Log a new meter reading for a water main or reservoir, including cumulative volume and meter serial number.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly cumulativeVolumeCubicMeters: ActionParam.PrimitiveType<'double'>;
@@ -97,9 +117,13 @@ export namespace recordMeterReading {
 
     readonly isEstimated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly readerId: ActionParam.PrimitiveType<'string'>;
+    readonly meterSerialNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly readingDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace recordMeterReading {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a new meter reading for a service point, updating cumulative volume.
+     * Log a new meter reading for a water main or reservoir, including cumulative volume and meter serial number.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordMeterReading.Params,
@@ -124,12 +148,13 @@ export namespace recordMeterReading {
 }
 
 /**
- * Log a new meter reading for a service point, updating cumulative volume.
+ * Log a new meter reading for a water main or reservoir, including cumulative volume and meter serial number.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} cumulativeVolumeCubicMeters
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -137,16 +162,18 @@ export namespace recordMeterReading {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isEstimated]
- * @param {ActionParam.PrimitiveType<"string">} readerId
+ * @param {ActionParam.PrimitiveType<"string">} meterSerialNumber
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} readingDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordMeterReading extends ActionDefinition<recordMeterReading.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordMeterReading';
-    description: 'Log a new meter reading for a service point, updating cumulative volume.';
-    displayName: '検針記録 (Record Meter Reading)';
+    description: 'Log a new meter reading for a water main or reservoir, including cumulative volume and meter serial number.';
+    displayName: 'Record Meter Reading';
     modifiedEntities: {
       KenshinRecord: {
         created: true;

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveLeak {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,17 +59,23 @@ export namespace resolveLeak {
       nullable: true;
       type: 'boolean';
     };
-    reportedDate: {
-      displayName: 'ReportedDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reportDate: {
+      displayName: 'ReportDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    resolvedDate: {
-      displayName: 'ResolvedDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     severityLevel: {
       displayName: 'SeverityLevel';
@@ -86,9 +98,11 @@ export namespace resolveLeak {
   };
 
   /**
-   * Mark an existing leak report as resolved and record the resolution date.
+   * Mark an existing leak report as fully resolved after repair work has been completed.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,9 +117,11 @@ export namespace resolveLeak {
 
     readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reportedDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resolvedDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly reportDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly severityLevel: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace resolveLeak {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark an existing leak report as resolved and record the resolution date.
+     * Mark an existing leak report as fully resolved after repair work has been completed.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveLeak.Params,
@@ -132,12 +148,13 @@ export namespace resolveLeak {
 }
 
 /**
- * Mark an existing leak report as resolved and record the resolution date.
+ * Mark an existing leak report as fully resolved after repair work has been completed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -145,8 +162,9 @@ export namespace resolveLeak {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"timestamp">} reportedDate
- * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedDate]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} reportDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} severityLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,8 +172,8 @@ export namespace resolveLeak {
 export interface resolveLeak extends ActionDefinition<resolveLeak.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveLeak';
-    description: 'Mark an existing leak report as resolved and record the resolution date.';
-    displayName: '漏水解決 (Resolve Leak)';
+    description: 'Mark an existing leak report as fully resolved after repair work has been completed.';
+    displayName: 'Resolve Leak';
     modifiedEntities: {
       RoumokuHoukoku: {
         created: true;

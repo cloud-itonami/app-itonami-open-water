@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Haishuikan } from './Haishuikan.js';
+import type { KisuiChui } from './KisuiChui.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +17,7 @@ import type {
 
 export namespace RoumokuHoukoku {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,17 +25,24 @@ export namespace RoumokuHoukoku {
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
-    | 'reportedDate'
-    | 'resolvedDate'
+    | 'ontologyVerificationState'
+    | 'reportDate'
+    | 'repositoryAnchorId'
     | 'severityLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly leakReports: Haishuikan.ObjectSet;
+    readonly reportedPipe: $SingleLinkAccessor<KisuiChui>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +88,21 @@ export namespace RoumokuHoukoku {
     /**
      *   property status: active
      *
-     *   display name: 'ReportedDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportedDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedDate'
+     *   display name: 'ReportDate'
      */
-    readonly resolvedDate: $PropType['timestamp'] | undefined;
+    readonly reportDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +151,8 @@ export interface RoumokuHoukoku extends $ObjectTypeDefinition {
     strictProps: RoumokuHoukoku.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RoumokuHoukoku';
-    description: 'A reported water leak event on the distribution network, with severity classification.';
-    displayName: '漏水報告 (Leak Report)';
+    description: 'A reported water leak incident within the distribution network.';
+    displayName: 'Leak Report';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface RoumokuHoukoku extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      leakReports: $ObjectMetadata.Link<Haishuikan, true>;
+      reportedPipe: $ObjectMetadata.Link<KisuiChui, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +223,21 @@ export interface RoumokuHoukoku extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportedDate'
+       *   display name: 'OntologyVerificationState'
        */
-      reportedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedDate'
+       *   display name: 'ReportDate'
        */
-      resolvedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      reportDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { KisuiChui } from './KisuiChui.js';
 import type { KyuusuiTen } from './KyuusuiTen.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,6 +18,7 @@ import type {
 
 export namespace KenshinRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cumulativeVolumeCubicMeters'
     | 'egressPermitted'
@@ -24,16 +26,25 @@ export namespace KenshinRecord {
     | 'executionMode'
     | 'governanceStatus'
     | 'isEstimated'
-    | 'readerId'
+    | 'meterSerialNumber'
+    | 'ontologyVerificationState'
     | 'readingDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly readingRecords: KyuusuiTen.ObjectSet;
+    readonly meteredPipe: $SingleLinkAccessor<KisuiChui>;
+    readonly meteredReservoir: $SingleLinkAccessor<KyuusuiTen>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +90,27 @@ export namespace KenshinRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ReaderId'
+     *   display name: 'MeterSerialNumber'
      */
-    readonly readerId: $PropType['string'] | undefined;
+    readonly meterSerialNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReadingDate'
      */
     readonly readingDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +153,8 @@ export interface KenshinRecord extends $ObjectTypeDefinition {
     strictProps: KenshinRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KenshinRecord';
-    description: 'A recorded meter reading event for a service point.';
-    displayName: '検針記録 (Meter Reading Record)';
+    description: 'A recorded meter reading from a water supply point.';
+    displayName: 'Meter Reading';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +162,25 @@ export interface KenshinRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      readingRecords: $ObjectMetadata.Link<KyuusuiTen, true>;
+      meteredPipe: $ObjectMetadata.Link<KisuiChui, false>;
+      meteredReservoir: $ObjectMetadata.Link<KyuusuiTen, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +226,27 @@ export interface KenshinRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReaderId'
+       *   display name: 'MeterSerialNumber'
        */
-      readerId: $PropertyDef<'string', 'nullable', 'single'>;
+      meterSerialNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReadingDate'
        */
       readingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

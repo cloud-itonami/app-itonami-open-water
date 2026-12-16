@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KyuusuiTen } from './KyuusuiTen.js';
+import type { KisuiChui } from './KisuiChui.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,32 @@ import type {
 
 export namespace SuishitsuSample {
   export type PropertyKeys =
-    | 'collectionDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAlertTriggered'
-    | 'phValue'
+    | 'ontologyVerificationState'
+    | 'phLevel'
+    | 'repositoryAnchorId'
     | 'residualChlorineMgL'
+    | 'sampleDate'
     | 'turbidityNtu'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly qualitySamples: KyuusuiTen.ObjectSet;
+    readonly sampledPipe: $SingleLinkAccessor<KisuiChui>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CollectionDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly collectionDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +76,33 @@ export namespace SuishitsuSample {
     /**
      *   property status: active
      *
-     *   display name: 'IsAlertTriggered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAlertTriggered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhValue'
+     *   display name: 'PhLevel'
      */
-    readonly phValue: $PropType['double'] | undefined;
+    readonly phLevel: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ResidualChlorineMgL'
      */
     readonly residualChlorineMgL: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SampleDate'
+     */
+    readonly sampleDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +151,8 @@ export interface SuishitsuSample extends $ObjectTypeDefinition {
     strictProps: SuishitsuSample.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SuishitsuSample';
-    description: 'A water quality test sample collected from the distribution network.';
-    displayName: '水質サンプル (Water Quality Sample)';
+    description: 'A laboratory sample collected from the distribution system for quality testing.';
+    displayName: 'Water Quality Sample';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +160,13 @@ export interface SuishitsuSample extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      qualitySamples: $ObjectMetadata.Link<KyuusuiTen, true>;
+      sampledPipe: $ObjectMetadata.Link<KisuiChui, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface SuishitsuSample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CollectionDate'
+       *   display name: 'CanonicalTargetId'
        */
-      collectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +211,33 @@ export interface SuishitsuSample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAlertTriggered'
+       *   display name: 'OntologyVerificationState'
        */
-      isAlertTriggered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhValue'
+       *   display name: 'PhLevel'
        */
-      phValue: $PropertyDef<'double', 'nullable', 'single'>;
+      phLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ResidualChlorineMgL'
        */
       residualChlorineMgL: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SampleDate'
+       */
+      sampleDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

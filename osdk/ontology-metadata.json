@@ -2,8 +2,8 @@
   "actionTypes": {
     "collect-water-sample": {
       "apiName": "collect-water-sample",
-      "description": "Register a new water quality sample collected from a service point or pipe.",
-      "displayName": "水質採取 (Collect Water Sample)",
+      "description": "Record a new water quality sample from a pipe segment, capturing pH, turbidity, and residual chlorine measurements.",
+      "displayName": "Collect Water Sample",
       "operations": [
         {
           "objectTypeApiName": "SuishitsuSample",
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "collectionDate": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CollectionDate",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -109,22 +109,31 @@
             }
           }
         },
-        "isAlertTriggered": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsAlertTriggered",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "phValue": {
+        "phLevel": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PhValue",
+          "displayName": "PhLevel",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "residualChlorineMgL": {
@@ -134,6 +143,15 @@
           "description": "",
           "displayName": "ResidualChlorineMgL",
           "required": false,
+          "typeClasses": []
+        },
+        "sampleDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SampleDate",
+          "required": true,
           "typeClasses": []
         },
         "turbidityNtu": {
@@ -169,15 +187,24 @@
     },
     "commission-reservoir": {
       "apiName": "commission-reservoir",
-      "description": "Activate a newly built reservoir and set its commission date.",
-      "displayName": "配水池稼働 (Commission Reservoir)",
+      "description": "Register a new reservoir into active service, setting its capacity and commission date.",
+      "displayName": "Commission Reservoir",
       "operations": [
         {
-          "objectTypeApiName": "KisuiChui",
+          "objectTypeApiName": "KyuusuiTen",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capacityCubicMeters": {
           "dataType": {
             "type": "double"
@@ -193,7 +220,7 @@
           },
           "description": "",
           "displayName": "CommissionDate",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -211,15 +238,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "elevationMeters": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ElevationMeters",
           "required": true,
           "typeClasses": []
         },
@@ -303,12 +321,30 @@
           "required": false,
           "typeClasses": []
         },
-        "name": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Name",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reservoirName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReservoirName",
           "required": true,
           "typeClasses": []
         },
@@ -336,8 +372,8 @@
     },
     "record-meter-reading": {
       "apiName": "record-meter-reading",
-      "description": "Log a new meter reading for a service point, updating cumulative volume.",
-      "displayName": "検針記録 (Record Meter Reading)",
+      "description": "Log a new meter reading for a water main or reservoir, including cumulative volume and meter serial number.",
+      "displayName": "Record Meter Reading",
       "operations": [
         {
           "objectTypeApiName": "KenshinRecord",
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -452,13 +497,22 @@
           "required": false,
           "typeClasses": []
         },
-        "readerId": {
+        "meterSerialNumber": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReaderId",
+          "displayName": "MeterSerialNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "readingDate": {
@@ -468,6 +522,15 @@
           "description": "",
           "displayName": "ReadingDate",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,8 +557,8 @@
     },
     "report-leak": {
       "apiName": "report-leak",
-      "description": "Create a new leak report against a distribution pipe segment, assigning initial severity.",
-      "displayName": "漏水報告 (Report Leak)",
+      "description": "File a new leak report against a water main, classifying severity and estimating water loss.",
+      "displayName": "Report Leak",
       "operations": [
         {
           "objectTypeApiName": "RoumokuHoukoku",
@@ -503,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,21 +682,30 @@
           "required": false,
           "typeClasses": []
         },
-        "reportedDate": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReportedDate",
+          "displayName": "ReportDate",
           "required": true,
           "typeClasses": []
         },
-        "resolvedDate": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ResolvedDate",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -661,8 +742,8 @@
     },
     "resolve-leak": {
       "apiName": "resolve-leak",
-      "description": "Mark an existing leak report as resolved and record the resolution date.",
-      "displayName": "漏水解決 (Resolve Leak)",
+      "description": "Mark an existing leak report as fully resolved after repair work has been completed.",
+      "displayName": "Resolve Leak",
       "operations": [
         {
           "objectTypeApiName": "RoumokuHoukoku",
@@ -670,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,21 +867,30 @@
           "required": false,
           "typeClasses": []
         },
-        "reportedDate": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReportedDate",
+          "displayName": "ReportDate",
           "required": true,
           "typeClasses": []
         },
-        "resolvedDate": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ResolvedDate",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -829,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-open-water under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "Haishuikan": {
+    "KenshinRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,213 +1039,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceReservoir",
+          "apiName": "meteredPipe",
           "cardinality": "ONE",
-          "displayName": "sourceReservoir",
+          "displayName": "meteredPipe",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KisuiChui.feeds-from-reservoir.Haishuikan",
+          "linkTypeRid": "ri.KisuiChui.pipe-has-meter-reading.KenshinRecord",
           "objectTypeApiName": "KisuiChui",
           "status": "ACTIVE"
         },
         {
-          "apiName": "servicePoints",
-          "cardinality": "MANY",
-          "displayName": "servicePoints",
-          "linkTypeRid": "ri.Haishuikan.delivers-to-service-point.KyuusuiTen",
-          "objectTypeApiName": "KyuusuiTen",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "affectedPipe",
+          "apiName": "meteredReservoir",
           "cardinality": "ONE",
-          "displayName": "affectedPipe",
+          "displayName": "meteredReservoir",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RoumokuHoukoku.occurs-on-pipe.Haishuikan",
-          "objectTypeApiName": "RoumokuHoukoku",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "Haishuikan",
-        "datasources": [],
-        "description": "A segment of the water distribution pipe network connecting reservoirs to service points.",
-        "displayName": "配水管 (Distribution Pipe)",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.Haishuikan.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.Haishuikan.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.Haishuikan.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.Haishuikan.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.Haishuikan.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "installDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "InstallDate",
-            "rid": "ri.Haishuikan.installDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isBuried": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsBuried",
-            "rid": "ri.Haishuikan.isBuried",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastInspectionDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastInspectionDate",
-            "rid": "ri.Haishuikan.lastInspectionDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "materialType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MaterialType",
-            "rid": "ri.Haishuikan.materialType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pipeDiameterMm": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PipeDiameterMm",
-            "rid": "ri.Haishuikan.pipeDiameterMm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.Haishuikan.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.Haishuikan.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.Haishuikan",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "KenshinRecord": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "readingRecords",
-          "cardinality": "MANY",
-          "displayName": "readingRecords",
-          "linkTypeRid": "ri.KenshinRecord.records-for-point.KyuusuiTen",
+          "linkTypeRid": "ri.KyuusuiTen.reservoir-has-meter-reading.KenshinRecord",
           "objectTypeApiName": "KyuusuiTen",
           "status": "ACTIVE"
         }
@@ -1163,8 +1061,8 @@
         "aliases": [],
         "apiName": "KenshinRecord",
         "datasources": [],
-        "description": "A recorded meter reading event for a service point.",
-        "displayName": "検針記録 (Meter Reading Record)",
+        "description": "A recorded meter reading from a water supply point.",
+        "displayName": "Meter Reading",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1173,6 +1071,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KenshinRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1257,12 +1167,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "readerId": {
+          "meterSerialNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReaderId",
-            "rid": "ri.KenshinRecord.readerId",
+            "displayName": "MeterSerialNumber",
+            "rid": "ri.KenshinRecord.meterSerialNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KenshinRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1275,6 +1197,18 @@
             },
             "displayName": "ReadingDate",
             "rid": "ri.KenshinRecord.readingDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KenshinRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1315,7 +1249,7 @@
     "KisuiChui": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1324,11 +1258,36 @@
       },
       "linkTypes": [
         {
-          "apiName": "pipeSegments",
+          "apiName": "sourceReservoir",
+          "cardinality": "ONE",
+          "displayName": "sourceReservoir",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KyuusuiTen.reservoir-feeds-pipe.KisuiChui",
+          "objectTypeApiName": "KyuusuiTen",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "qualitySamples",
           "cardinality": "MANY",
-          "displayName": "pipeSegments",
-          "linkTypeRid": "ri.KisuiChui.feeds-from-reservoir.Haishuikan",
-          "objectTypeApiName": "Haishuikan",
+          "displayName": "qualitySamples",
+          "linkTypeRid": "ri.KisuiChui.pipe-has-sample.SuishitsuSample",
+          "objectTypeApiName": "SuishitsuSample",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "meterReadings",
+          "cardinality": "MANY",
+          "displayName": "meterReadings",
+          "linkTypeRid": "ri.KisuiChui.pipe-has-meter-reading.KenshinRecord",
+          "objectTypeApiName": "KenshinRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "leakReports",
+          "cardinality": "MANY",
+          "displayName": "leakReports",
+          "linkTypeRid": "ri.KisuiChui.pipe-has-leak-report.RoumokuHoukoku",
+          "objectTypeApiName": "RoumokuHoukoku",
           "status": "ACTIVE"
         }
       ],
@@ -1336,8 +1295,8 @@
         "aliases": [],
         "apiName": "KisuiChui",
         "datasources": [],
-        "description": "A water storage facility (reservoir or tank) that feeds the distribution network.",
-        "displayName": "配水池 (Reservoir)",
+        "description": "A water distribution pipe segment connecting reservoirs to delivery points.",
+        "displayName": "Water Main",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1346,24 +1305,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capacityCubicMeters": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CapacityCubicMeters",
-            "rid": "ri.KisuiChui.capacityCubicMeters",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "commissionDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CommissionDate",
-            "rid": "ri.KisuiChui.commissionDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KisuiChui.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1388,18 +1335,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KisuiChui.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "elevationMeters": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ElevationMeters",
-            "rid": "ri.KisuiChui.elevationMeters",
             "status": {
               "type": "active"
             },
@@ -1442,24 +1377,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "installDate": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsActive",
-            "rid": "ri.KisuiChui.isActive",
+            "displayName": "InstallDate",
+            "rid": "ri.KisuiChui.installDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "name": {
+          "isDecommissioned": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsDecommissioned",
+            "rid": "ri.KisuiChui.isDecommissioned",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "materialType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Name",
-            "rid": "ri.KisuiChui.name",
+            "displayName": "MaterialType",
+            "rid": "ri.KisuiChui.materialType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KisuiChui.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pipeDiameterMm": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PipeDiameterMm",
+            "rid": "ri.KisuiChui.pipeDiameterMm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KisuiChui.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1500,7 +1483,7 @@
     "KyuusuiTen": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1509,30 +1492,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "supplyPipe",
-          "cardinality": "ONE",
-          "displayName": "supplyPipe",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Haishuikan.delivers-to-service-point.KyuusuiTen",
-          "objectTypeApiName": "Haishuikan",
+          "apiName": "pipeSegments",
+          "cardinality": "MANY",
+          "displayName": "pipeSegments",
+          "linkTypeRid": "ri.KyuusuiTen.reservoir-feeds-pipe.KisuiChui",
+          "objectTypeApiName": "KisuiChui",
           "status": "ACTIVE"
         },
         {
-          "apiName": "samplingPoint",
-          "cardinality": "ONE",
-          "displayName": "samplingPoint",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SuishitsuSample.collected-from-point.KyuusuiTen",
-          "objectTypeApiName": "SuishitsuSample",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "meteredPoint",
-          "cardinality": "ONE",
-          "displayName": "meteredPoint",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KenshinRecord.records-for-point.KyuusuiTen",
+          "apiName": "meterReadings",
+          "cardinality": "MANY",
+          "displayName": "meterReadings",
+          "linkTypeRid": "ri.KyuusuiTen.reservoir-has-meter-reading.KenshinRecord",
           "objectTypeApiName": "KenshinRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.open-water-distribution-to-repository-anchor.KyuusuiTen",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.open-water-distribution-to-canonical-parent.KyuusuiTen",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1540,8 +1530,8 @@
         "aliases": [],
         "apiName": "KyuusuiTen",
         "datasources": [],
-        "description": "A point of water delivery to a consumer, such as a household connection or commercial tap.",
-        "displayName": "給水点 (Service Point)",
+        "description": "A water storage reservoir or tank within the distribution network.",
+        "displayName": "Reservoir",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1550,12 +1540,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "addressLabel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AddressLabel",
-            "rid": "ri.KyuusuiTen.addressLabel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KyuusuiTen.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityCubicMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CapacityCubicMeters",
+            "rid": "ri.KyuusuiTen.capacityCubicMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "commissionDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CommissionDate",
+            "rid": "ri.KyuusuiTen.commissionDate",
             "status": {
               "type": "active"
             },
@@ -1634,36 +1648,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMeterReadDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastMeterReadDate",
-            "rid": "ri.KyuusuiTen.lastMeterReadDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "meterReading": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "MeterReading",
-            "rid": "ri.KyuusuiTen.meterReading",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "serviceType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ServiceType",
-            "rid": "ri.KyuusuiTen.serviceType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KyuusuiTen.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KyuusuiTen.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reservoirName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReservoirName",
+            "rid": "ri.KyuusuiTen.reservoirName",
             "status": {
               "type": "active"
             },
@@ -1704,7 +1718,7 @@
     "RoumokuHoukoku": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1713,11 +1727,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "leakReports",
-          "cardinality": "MANY",
-          "displayName": "leakReports",
-          "linkTypeRid": "ri.RoumokuHoukoku.occurs-on-pipe.Haishuikan",
-          "objectTypeApiName": "Haishuikan",
+          "apiName": "reportedPipe",
+          "cardinality": "ONE",
+          "displayName": "reportedPipe",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KisuiChui.pipe-has-leak-report.RoumokuHoukoku",
+          "objectTypeApiName": "KisuiChui",
           "status": "ACTIVE"
         }
       ],
@@ -1725,8 +1740,8 @@
         "aliases": [],
         "apiName": "RoumokuHoukoku",
         "datasources": [],
-        "description": "A reported water leak event on the distribution network, with severity classification.",
-        "displayName": "漏水報告 (Leak Report)",
+        "description": "A reported water leak incident within the distribution network.",
+        "displayName": "Leak Report",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1735,6 +1750,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RoumokuHoukoku.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1819,24 +1846,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportedDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ReportedDate",
-            "rid": "ri.RoumokuHoukoku.reportedDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RoumokuHoukoku.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolvedDate": {
+          "reportDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ResolvedDate",
-            "rid": "ri.RoumokuHoukoku.resolvedDate",
+            "displayName": "ReportDate",
+            "rid": "ri.RoumokuHoukoku.reportDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RoumokuHoukoku.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1889,7 +1928,7 @@
     "SuishitsuSample": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1898,11 +1937,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "qualitySamples",
-          "cardinality": "MANY",
-          "displayName": "qualitySamples",
-          "linkTypeRid": "ri.SuishitsuSample.collected-from-point.KyuusuiTen",
-          "objectTypeApiName": "KyuusuiTen",
+          "apiName": "sampledPipe",
+          "cardinality": "ONE",
+          "displayName": "sampledPipe",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KisuiChui.pipe-has-sample.SuishitsuSample",
+          "objectTypeApiName": "KisuiChui",
           "status": "ACTIVE"
         }
       ],
@@ -1910,8 +1950,8 @@
         "aliases": [],
         "apiName": "SuishitsuSample",
         "datasources": [],
-        "description": "A water quality test sample collected from the distribution network.",
-        "displayName": "水質サンプル (Water Quality Sample)",
+        "description": "A laboratory sample collected from the distribution system for quality testing.",
+        "displayName": "Water Quality Sample",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1920,12 +1960,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "collectionDate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CollectionDate",
-            "rid": "ri.SuishitsuSample.collectionDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SuishitsuSample.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1992,24 +2032,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAlertTriggered": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsAlertTriggered",
-            "rid": "ri.SuishitsuSample.isAlertTriggered",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SuishitsuSample.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phValue": {
+          "phLevel": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PhValue",
-            "rid": "ri.SuishitsuSample.phValue",
+            "displayName": "PhLevel",
+            "rid": "ri.SuishitsuSample.phLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SuishitsuSample.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2022,6 +2074,18 @@
             },
             "displayName": "ResidualChlorineMgL",
             "rid": "ri.SuishitsuSample.residualChlorineMgL",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sampleDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SampleDate",
+            "rid": "ri.SuishitsuSample.sampleDate",
             "status": {
               "type": "active"
             },
@@ -2070,54 +2134,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "openWaterDistributionGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "openWaterDistributionGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.open-water-distribution-to-repository-anchor.KyuusuiTen",
+          "objectTypeApiName": "KyuusuiTen",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "openWaterDistributionDomainItems",
+          "cardinality": "MANY",
+          "displayName": "openWaterDistributionDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.open-water-distribution-to-canonical-parent.KyuusuiTen",
+          "objectTypeApiName": "KyuusuiTen",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOpenWater",
-    "description": "Ontology for municipal water distribution infrastructure — from reservoirs through pipes to service points — covering leak reporting, water quality monitoring, and metering operations.",
+    "description": "Ontology for municipal water distribution infrastructure — reservoirs, pipes, water quality sampling, meter readings, and leak management.",
     "displayName": "Open Water Distribution Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-open-water-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
