@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Haishuikan } from './Haishuikan.js';
+import type { KyuusuiTen } from './KyuusuiTen.js';
+import type { SuishitsuSample } from './SuishitsuSample.js';
+import type { KenshinRecord } from './KenshinRecord.js';
+import type { RoumokuHoukoku } from './RoumokuHoukoku.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +20,35 @@ import type {
 
 export namespace KisuiChui {
   export type PropertyKeys =
-    | 'capacityCubicMeters'
-    | 'commissionDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'elevationMeters'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'name'
+    | 'installDate'
+    | 'isDecommissioned'
+    | 'materialType'
+    | 'ontologyVerificationState'
+    | 'pipeDiameterMm'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pipeSegments: Haishuikan.ObjectSet;
+    readonly leakReports: RoumokuHoukoku.ObjectSet;
+    readonly meterReadings: KenshinRecord.ObjectSet;
+    readonly qualitySamples: SuishitsuSample.ObjectSet;
+    readonly sourceReservoir: $SingleLinkAccessor<KyuusuiTen>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityCubicMeters'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityCubicMeters: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CommissionDate'
-     */
-    readonly commissionDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +61,6 @@ export namespace KisuiChui {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ElevationMeters'
-     */
-    readonly elevationMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +82,39 @@ export namespace KisuiChui {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'InstallDate'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly installDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'IsDecommissioned'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly isDecommissioned: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaterialType'
+     */
+    readonly materialType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PipeDiameterMm'
+     */
+    readonly pipeDiameterMm: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +157,8 @@ export interface KisuiChui extends $ObjectTypeDefinition {
     strictProps: KisuiChui.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KisuiChui';
-    description: 'A water storage facility (reservoir or tank) that feeds the distribution network.';
-    displayName: '配水池 (Reservoir)';
+    description: 'A water distribution pipe segment connecting reservoirs to delivery points.';
+    displayName: 'Water Main';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +166,16 @@ export interface KisuiChui extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pipeSegments: $ObjectMetadata.Link<Haishuikan, true>;
+      leakReports: $ObjectMetadata.Link<RoumokuHoukoku, true>;
+      meterReadings: $ObjectMetadata.Link<KenshinRecord, true>;
+      qualitySamples: $ObjectMetadata.Link<SuishitsuSample, true>;
+      sourceReservoir: $ObjectMetadata.Link<KyuusuiTen, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +184,9 @@ export interface KisuiChui extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityCubicMeters'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityCubicMeters: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CommissionDate'
-       */
-      commissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +199,6 @@ export interface KisuiChui extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ElevationMeters'
-       */
-      elevationMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +220,39 @@ export interface KisuiChui extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'InstallDate'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      installDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'IsDecommissioned'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      isDecommissioned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaterialType'
+       */
+      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PipeDiameterMm'
+       */
+      pipeDiameterMm: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

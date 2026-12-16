@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.openwaterdistribution" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiOpenWater" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Open Water Distribution Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for municipal water distribution infrastructure — from reservoirs through pipes to service points — covering leak reporting, water quality monitoring, and metering operations." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for municipal water distribution infrastructure — reservoirs, pipes, water quality sampling, meter readings, and leak management." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "openWaterDistributionToRepositoryAnchor",
+    "fromObject": "KyuusuiTen",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "openWaterDistributionToCanonicalParent",
+    "fromObject": "KyuusuiTen",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/open-water-distribution-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,32 +39,31 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "KisuiChui": "entityId",
-  "Haishuikan": "entityId",
   "KyuusuiTen": "entityId",
-  "RoumokuHoukoku": "entityId",
+  "KisuiChui": "entityId",
   "SuishitsuSample": "entityId",
-  "KenshinRecord": "entityId"
+  "KenshinRecord": "entityId",
+  "RoumokuHoukoku": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
-  "report-leak": {
-    "objectType": "RoumokuHoukoku",
+  "collect-water-sample": {
+    "objectType": "SuishitsuSample",
     "primaryKey": "entityId"
   },
-  "resolve-leak": {
-    "objectType": "RoumokuHoukoku",
+  "commission-reservoir": {
+    "objectType": "KyuusuiTen",
     "primaryKey": "entityId"
   },
   "record-meter-reading": {
     "objectType": "KenshinRecord",
     "primaryKey": "entityId"
   },
-  "collect-water-sample": {
-    "objectType": "SuishitsuSample",
+  "report-leak": {
+    "objectType": "RoumokuHoukoku",
     "primaryKey": "entityId"
   },
-  "commission-reservoir": {
-    "objectType": "KisuiChui",
+  "resolve-leak": {
+    "objectType": "RoumokuHoukoku",
     "primaryKey": "entityId"
   }
 } as const;

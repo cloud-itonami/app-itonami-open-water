@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,146 +34,143 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-open-water under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objKisuiChui = defineObject({
-  apiName: "KisuiChui",
-  displayName: "配水池 (Reservoir)",
-  pluralDisplayName: "配水池 (Reservoir)s",
-  description: "A water storage facility (reservoir or tank) that feeds the distribution network.",
+export const objKyuusuiTen = defineObject({
+  apiName: "KyuusuiTen",
+  displayName: "Reservoir",
+  pluralDisplayName: "Reservoirs",
+  description: "A water storage reservoir or tank within the distribution network.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    name: str(),
+    reservoirName: str(),
     capacityCubicMeters: dbl(),
-    elevationMeters: dbl(),
     commissionDate: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objHaishuikan = defineObject({
-  apiName: "Haishuikan",
-  displayName: "配水管 (Distribution Pipe)",
-  pluralDisplayName: "配水管 (Distribution Pipe)s",
-  description: "A segment of the water distribution pipe network connecting reservoirs to service points.",
+export const objKisuiChui = defineObject({
+  apiName: "KisuiChui",
+  displayName: "Water Main",
+  pluralDisplayName: "Water Mains",
+  description: "A water distribution pipe segment connecting reservoirs to delivery points.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     pipeDiameterMm: int(),
-    materialType: str(),
     installDate: ts(),
-    lastInspectionDate: ts(),
-    isBuried: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKyuusuiTen = defineObject({
-  apiName: "KyuusuiTen",
-  displayName: "給水点 (Service Point)",
-  pluralDisplayName: "給水点 (Service Point)s",
-  description: "A point of water delivery to a consumer, such as a household connection or commercial tap.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    addressLabel: str(),
-    serviceType: str(),
-    meterReading: dbl(),
-    lastMeterReadDate: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRoumokuHoukoku = defineObject({
-  apiName: "RoumokuHoukoku",
-  displayName: "漏水報告 (Leak Report)",
-  pluralDisplayName: "漏水報告 (Leak Report)s",
-  description: "A reported water leak event on the distribution network, with severity classification.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    reportedDate: ts(),
-    severityLevel: str(),
-    estimatedLossCubicMeters: dbl(),
-    isResolved: bool(),
-    resolvedDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    materialType: str(),
+    isDecommissioned: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,23 +178,25 @@ export const objRoumokuHoukoku = defineObject({
 
 export const objSuishitsuSample = defineObject({
   apiName: "SuishitsuSample",
-  displayName: "水質サンプル (Water Quality Sample)",
-  pluralDisplayName: "水質サンプル (Water Quality Sample)s",
-  description: "A water quality test sample collected from the distribution network.",
+  displayName: "Water Quality Sample",
+  pluralDisplayName: "Water Quality Samples",
+  description: "A laboratory sample collected from the distribution system for quality testing.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    collectionDate: ts(),
-    phValue: dbl(),
+    sampleDate: ts(),
+    phLevel: dbl(),
     turbidityNtu: dbl(),
     residualChlorineMgL: dbl(),
-    isAlertTriggered: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,9 +204,9 @@ export const objSuishitsuSample = defineObject({
 
 export const objKenshinRecord = defineObject({
   apiName: "KenshinRecord",
-  displayName: "検針記録 (Meter Reading Record)",
-  pluralDisplayName: "検針記録 (Meter Reading Record)s",
-  description: "A recorded meter reading event for a service point.",
+  displayName: "Meter Reading",
+  pluralDisplayName: "Meter Readings",
+  description: "A recorded meter reading from a water supply point.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -212,21 +214,50 @@ export const objKenshinRecord = defineObject({
     entityId: str(),
     readingDate: ts(),
     cumulativeVolumeCubicMeters: dbl(),
-    readerId: str(),
+    meterSerialNumber: str(),
     isEstimated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkFeedsFromReservoir = defineLink({
-  apiName: "feedsFromReservoir",
+export const objRoumokuHoukoku = defineObject({
+  apiName: "RoumokuHoukoku",
+  displayName: "Leak Report",
+  pluralDisplayName: "Leak Reports",
+  description: "A reported water leak incident within the distribution network.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    reportDate: ts(),
+    severityLevel: str(),
+    estimatedLossCubicMeters: dbl(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkReservoirFeedsPipe = defineLink({
+  apiName: "reservoirFeedsPipe",
   one: {
-    object: objKisuiChui,
+    object: objKyuusuiTen,
     metadata: {
       apiName: "pipeSegments",
       displayName: "pipeSegments",
@@ -235,7 +266,7 @@ export const linkFeedsFromReservoir = defineLink({
     },
   },
   toMany: {
-    object: objHaishuikan,
+    object: objKisuiChui,
     metadata: {
       apiName: "sourceReservoir",
       displayName: "sourceReservoir",
@@ -246,56 +277,10 @@ export const linkFeedsFromReservoir = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeliversToServicePoint = defineLink({
-  apiName: "deliversToServicePoint",
+export const linkPipeHasSample = defineLink({
+  apiName: "pipeHasSample",
   one: {
-    object: objHaishuikan,
-    metadata: {
-      apiName: "servicePoints",
-      displayName: "servicePoints",
-      pluralDisplayName: "servicePoints",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objKyuusuiTen,
-    metadata: {
-      apiName: "supplyPipe",
-      displayName: "supplyPipe",
-      pluralDisplayName: "supplyPipe",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkOccursOnPipe = defineLink({
-  apiName: "occursOnPipe",
-  one: {
-    object: objRoumokuHoukoku,
-    metadata: {
-      apiName: "leakReports",
-      displayName: "leakReports",
-      pluralDisplayName: "leakReports",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objHaishuikan,
-    metadata: {
-      apiName: "affectedPipe",
-      displayName: "affectedPipe",
-      pluralDisplayName: "affectedPipe",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCollectedFromPoint = defineLink({
-  apiName: "collectedFromPoint",
-  one: {
-    object: objSuishitsuSample,
+    object: objKisuiChui,
     metadata: {
       apiName: "qualitySamples",
       displayName: "qualitySamples",
@@ -304,49 +289,198 @@ export const linkCollectedFromPoint = defineLink({
     },
   },
   toMany: {
-    object: objKyuusuiTen,
+    object: objSuishitsuSample,
     metadata: {
-      apiName: "samplingPoint",
-      displayName: "samplingPoint",
-      pluralDisplayName: "samplingPoint",
+      apiName: "sampledPipe",
+      displayName: "sampledPipe",
+      pluralDisplayName: "sampledPipe",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRecordsForPoint = defineLink({
-  apiName: "recordsForPoint",
+export const linkPipeHasMeterReading = defineLink({
+  apiName: "pipeHasMeterReading",
   one: {
+    object: objKisuiChui,
+    metadata: {
+      apiName: "meterReadings",
+      displayName: "meterReadings",
+      pluralDisplayName: "meterReadings",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objKenshinRecord,
     metadata: {
-      apiName: "readingRecords",
-      displayName: "readingRecords",
-      pluralDisplayName: "readingRecords",
+      apiName: "meteredPipe",
+      displayName: "meteredPipe",
+      pluralDisplayName: "meteredPipe",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkPipeHasLeakReport = defineLink({
+  apiName: "pipeHasLeakReport",
+  one: {
+    object: objKisuiChui,
+    metadata: {
+      apiName: "leakReports",
+      displayName: "leakReports",
+      pluralDisplayName: "leakReports",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRoumokuHoukoku,
+    metadata: {
+      apiName: "reportedPipe",
+      displayName: "reportedPipe",
+      pluralDisplayName: "reportedPipe",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkReservoirHasMeterReading = defineLink({
+  apiName: "reservoirHasMeterReading",
+  one: {
+    object: objKyuusuiTen,
+    metadata: {
+      apiName: "meterReadings",
+      displayName: "meterReadings",
+      pluralDisplayName: "meterReadings",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKenshinRecord,
+    metadata: {
+      apiName: "meteredReservoir",
+      displayName: "meteredReservoir",
+      pluralDisplayName: "meteredReservoir",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "openWaterDistributionToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "openWaterDistributionGovernedRecords",
+      displayName: "openWaterDistributionGovernedRecords",
+      pluralDisplayName: "openWaterDistributionGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKyuusuiTen,
     metadata: {
-      apiName: "meteredPoint",
-      displayName: "meteredPoint",
-      pluralDisplayName: "meteredPoint",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "openWaterDistributionToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "openWaterDistributionDomainItems",
+      displayName: "openWaterDistributionDomainItems",
+      pluralDisplayName: "openWaterDistributionDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKyuusuiTen,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionCollectWaterSample = defineCreateObjectAction({
+  objectType: objSuishitsuSample,
+  apiName: "collect-water-sample",
+  displayName: "Collect Water Sample",
+  description: "Record a new water quality sample from a pipe segment, capturing pH, turbidity, and residual chlorine measurements.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sampleDate: reqTs(),
+    phLevel: reqDbl(),
+    turbidityNtu: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCommissionReservoir = defineCreateObjectAction({
+  objectType: objKyuusuiTen,
+  apiName: "commission-reservoir",
+  displayName: "Commission Reservoir",
+  description: "Register a new reservoir into active service, setting its capacity and commission date.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reservoirName: reqStr(),
+    capacityCubicMeters: reqDbl(),
+    commissionDate: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordMeterReading = defineCreateObjectAction({
+  objectType: objKenshinRecord,
+  apiName: "record-meter-reading",
+  displayName: "Record Meter Reading",
+  description: "Log a new meter reading for a water main or reservoir, including cumulative volume and meter serial number.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    readingDate: reqTs(),
+    cumulativeVolumeCubicMeters: reqDbl(),
+    meterSerialNumber: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionReportLeak = defineCreateObjectAction({
   objectType: objRoumokuHoukoku,
   apiName: "report-leak",
-  displayName: "漏水報告 (Report Leak)",
-  description: "Create a new leak report against a distribution pipe segment, assigning initial severity.",
+  displayName: "Report Leak",
+  description: "File a new leak report against a water main, classifying severity and estimating water loss.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    reportedDate: reqTs(),
+    reportDate: reqTs(),
     severityLevel: reqStr(),
     estimatedLossCubicMeters: reqDbl(),
     egressPermitted: reqBool(),
@@ -360,71 +494,14 @@ export const actionReportLeak = defineCreateObjectAction({
 export const actionResolveLeak = defineCreateObjectAction({
   objectType: objRoumokuHoukoku,
   apiName: "resolve-leak",
-  displayName: "漏水解決 (Resolve Leak)",
-  description: "Mark an existing leak report as resolved and record the resolution date.",
+  displayName: "Resolve Leak",
+  description: "Mark an existing leak report as fully resolved after repair work has been completed.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    reportedDate: reqTs(),
+    reportDate: reqTs(),
     severityLevel: reqStr(),
     estimatedLossCubicMeters: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRecordMeterReading = defineCreateObjectAction({
-  objectType: objKenshinRecord,
-  apiName: "record-meter-reading",
-  displayName: "検針記録 (Record Meter Reading)",
-  description: "Log a new meter reading for a service point, updating cumulative volume.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    readingDate: reqTs(),
-    cumulativeVolumeCubicMeters: reqDbl(),
-    readerId: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCollectWaterSample = defineCreateObjectAction({
-  objectType: objSuishitsuSample,
-  apiName: "collect-water-sample",
-  displayName: "水質採取 (Collect Water Sample)",
-  description: "Register a new water quality sample collected from a service point or pipe.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    collectionDate: reqTs(),
-    phValue: reqDbl(),
-    turbidityNtu: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCommissionReservoir = defineCreateObjectAction({
-  objectType: objKisuiChui,
-  apiName: "commission-reservoir",
-  displayName: "配水池稼働 (Commission Reservoir)",
-  description: "Activate a newly built reservoir and set its commission date.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    name: reqStr(),
-    capacityCubicMeters: reqDbl(),
-    elevationMeters: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

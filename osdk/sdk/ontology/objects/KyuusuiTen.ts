@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Haishuikan } from './Haishuikan.js';
-import type { SuishitsuSample } from './SuishitsuSample.js';
+import type { KisuiChui } from './KisuiChui.js';
 import type { KenshinRecord } from './KenshinRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +20,47 @@ import type {
 
 export namespace KyuusuiTen {
   export type PropertyKeys =
-    | 'addressLabel'
+    | 'canonicalTargetId'
+    | 'capacityCubicMeters'
+    | 'commissionDate'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastMeterReadDate'
-    | 'meterReading'
-    | 'serviceType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reservoirName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly meteredPoint: $SingleLinkAccessor<KenshinRecord>;
-    readonly samplingPoint: $SingleLinkAccessor<SuishitsuSample>;
-    readonly supplyPipe: $SingleLinkAccessor<Haishuikan>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly meterReadings: KenshinRecord.ObjectSet;
+    readonly pipeSegments: KisuiChui.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AddressLabel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly addressLabel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityCubicMeters'
+     */
+    readonly capacityCubicMeters: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CommissionDate'
+     */
+    readonly commissionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +100,21 @@ export namespace KyuusuiTen {
     /**
      *   property status: active
      *
-     *   display name: 'LastMeterReadDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMeterReadDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeterReading'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly meterReading: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceType'
+     *   display name: 'ReservoirName'
      */
-    readonly serviceType: $PropType['string'] | undefined;
+    readonly reservoirName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,8 +157,8 @@ export interface KyuusuiTen extends $ObjectTypeDefinition {
     strictProps: KyuusuiTen.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KyuusuiTen';
-    description: 'A point of water delivery to a consumer, such as a household connection or commercial tap.';
-    displayName: '給水点 (Service Point)';
+    description: 'A water storage reservoir or tank within the distribution network.';
+    displayName: 'Reservoir';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,15 +166,16 @@ export interface KyuusuiTen extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      meteredPoint: $ObjectMetadata.Link<KenshinRecord, false>;
-      samplingPoint: $ObjectMetadata.Link<SuishitsuSample, false>;
-      supplyPipe: $ObjectMetadata.Link<Haishuikan, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      meterReadings: $ObjectMetadata.Link<KenshinRecord, true>;
+      pipeSegments: $ObjectMetadata.Link<KisuiChui, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +184,21 @@ export interface KyuusuiTen extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AddressLabel'
+       *   display name: 'CanonicalTargetId'
        */
-      addressLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityCubicMeters'
+       */
+      capacityCubicMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CommissionDate'
+       */
+      commissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +238,21 @@ export interface KyuusuiTen extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMeterReadDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMeterReadDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeterReading'
+       *   display name: 'RepositoryAnchorId'
        */
-      meterReading: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceType'
+       *   display name: 'ReservoirName'
        */
-      serviceType: $PropertyDef<'string', 'nullable', 'single'>;
+      reservoirName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

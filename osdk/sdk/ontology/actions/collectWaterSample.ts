@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace collectWaterSample {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    collectionDate: {
-      displayName: 'CollectionDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,23 +47,35 @@ export namespace collectWaterSample {
       nullable: false;
       type: 'string';
     };
-    isAlertTriggered: {
-      displayName: 'IsAlertTriggered';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    phValue: {
-      displayName: 'PhValue';
+    phLevel: {
+      displayName: 'PhLevel';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     residualChlorineMgL: {
       displayName: 'ResidualChlorineMgL';
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    sampleDate: {
+      displayName: 'SampleDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     turbidityNtu: {
       displayName: 'TurbidityNtu';
@@ -86,10 +98,10 @@ export namespace collectWaterSample {
   };
 
   /**
-   * Register a new water quality sample collected from a service point or pipe.
+   * Record a new water quality sample from a pipe segment, capturing pH, turbidity, and residual chlorine measurements.
    */
   export interface Params {
-    readonly collectionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,11 +113,15 @@ export namespace collectWaterSample {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAlertTriggered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phValue: ActionParam.PrimitiveType<'double'>;
+    readonly phLevel: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly residualChlorineMgL?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly sampleDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly turbidityNtu: ActionParam.PrimitiveType<'double'>;
 
@@ -117,7 +133,7 @@ export namespace collectWaterSample {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new water quality sample collected from a service point or pipe.
+     * Record a new water quality sample from a pipe segment, capturing pH, turbidity, and residual chlorine measurements.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: collectWaterSample.Params,
@@ -132,21 +148,23 @@ export namespace collectWaterSample {
 }
 
 /**
- * Register a new water quality sample collected from a service point or pipe.
+ * Record a new water quality sample from a pipe segment, capturing pH, turbidity, and residual chlorine measurements.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} collectionDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAlertTriggered]
- * @param {ActionParam.PrimitiveType<"double">} phValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} phLevel
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} [residualChlorineMgL]
+ * @param {ActionParam.PrimitiveType<"timestamp">} sampleDate
  * @param {ActionParam.PrimitiveType<"double">} turbidityNtu
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,8 +172,8 @@ export namespace collectWaterSample {
 export interface collectWaterSample extends ActionDefinition<collectWaterSample.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'collectWaterSample';
-    description: 'Register a new water quality sample collected from a service point or pipe.';
-    displayName: '水質採取 (Collect Water Sample)';
+    description: 'Record a new water quality sample from a pipe segment, capturing pH, turbidity, and residual chlorine measurements.';
+    displayName: 'Collect Water Sample';
     modifiedEntities: {
       SuishitsuSample: {
         created: true;
